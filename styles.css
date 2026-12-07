@@ -112,3 +112,12 @@ h2{font-size:clamp(54px,6vw,86px);line-height:1.04;letter-spacing:-.035em}
  .footer{padding:22px 5%;gap:12px}.footer-brand{width:95px;height:52px}.footer span{font-size:8px}
  .floating-whatsapp{width:52px;height:52px;right:16px;bottom:16px}
 }
+
+/* ---- Gallery: one-photo-at-a-time horizontal slider (replaces grid) ---- */
+.gallery-grid{display:flex;gap:15px;grid-template-columns:none;grid-auto-rows:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;padding-bottom:14px;--gh:clamp(260px,30vw,400px)}
+.gallery-grid .gallery-item{flex:0 0 auto;height:var(--gh);width:calc(var(--gh)*1.15);grid-row:auto;scroll-snap-align:start}
+.gallery-grid .gallery-item.tall{width:calc(var(--gh)*.8);grid-row:auto}
+.gallery-grid::-webkit-scrollbar{height:6px}
+.gallery-grid::-webkit-scrollbar-thumb{background:var(--gold)}
+@media(max-width:800px){.gallery-grid{gap:9px;--gh:clamp(240px,62vw,340px)}}
+@media(max-width:480px){.gallery-grid{gap:7px}}

@@ -83,3 +83,41 @@ feedbackForm.addEventListener("submit", async (event) => {
     submitButton.innerHTML = "Send feedback <span>↗</span>";
   }
 });
+
+// Gallery — slides one photo at a time, automatically (swipe/scroll by hand also works)
+(function () {
+  const strip = document.querySelector(".gallery-grid");
+  if (!strip) return;
+  const items = Array.from(strip.querySelectorAll(".gallery-item"));
+  const DELAY = 1500; // milliseconds between photos
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let paused = false;
+  let resumeTimer;
+
+  function next() {
+    if (paused || reduceMotion) return;
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    if (atEnd) {
+      strip.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    const target = items.find((item) => item.offsetLeft - strip.offsetLeft > strip.scrollLeft + 4);
+    if (target) strip.scrollTo({ left: target.offsetLeft - strip.offsetLeft, behavior: "smooth" });
+  }
+
+  function pause() { paused = true; clearTimeout(resumeTimer); }
+  function resume(delay) {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { paused = false; }, delay);
+  }
+
+  strip.addEventListener("mouseenter", pause);
+  strip.addEventListener("mouseleave", () => resume(500));
+  strip.addEventListener("touchstart", pause, { passive: true });
+  strip.addEventListener("touchend", () => resume(3000), { passive: true });
+  strip.addEventListener("wheel", () => { pause(); resume(3000); }, { passive: true });
+  strip.addEventListener("focusin", pause);
+  strip.addEventListener("focusout", () => resume(500));
+
+  setInterval(next, DELAY);
+})();
